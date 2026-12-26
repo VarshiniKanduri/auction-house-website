@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Specialist Valuation | Data Alcott Auctions</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1A1A2E;
+            --navy-light: #252542;
+            --white: #FFFFFF;
+            --gold: #D4A574;
+            --gold-hover: #c08e5c;
+            --gray-bg: #E8E8F0;
+            --text-dark: #1A1A2E;
+            --text-muted: #5A5A72;
+            --border-color: #DCDCE6;
+            --success: #1B7A43;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--gray-bg);
+            color: var(--text-dark);
+            line-height: 1.65;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* TOP NAVIGATION */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 26px 0;
+            cursor: pointer;
+        }
+
+        .nav-item:hover > a { color: var(--gold); }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--navy-light);
+            min-width: 220px;
+            border-top: 2px solid var(--gold);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            border-radius: 0 0 6px 6px;
+            overflow: hidden;
+        }
+
+        .nav-item:hover .dropdown-menu { display: flex; }
+
+        .dropdown-menu a {
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            color: var(--white);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .dropdown-menu a:hover { background-color: var(--navy); color: var(--gold); }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover { background-color: var(--gold-hover); }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 9px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        .btn-outline:hover { background-color: var(--gold); color: var(--navy); }
+
+        /* BANNER */
+        .page-banner {
+            background: var(--navy);
+            color: var(--white);
+            padding: 52px 24px;
+            text-align: center;
+        }
+
+        .page-banner h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .page-banner p { color: var(--gray-bg); max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+
+        /* MAIN CONTACT LAYOUT */
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 48px 24px 72px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--gold);
+            box-shadow: 0 6px 20px rgba(26, 26, 46, 0.05);
+        }
+
+        .contact-card h2 {
+            font-size: 1.65rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .contact-card p.sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.94rem;
+        }
+
+        .success-msg {
+            display: none;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 6px;
+            background: #e6f4ec;
+            color: var(--success);
+            border: 1px solid #b7dfc7;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* SALEROOM LOCATIONS SIDEBAR */
+        .saleroom-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .saleroom-card {
+            background: var(--navy);
+            color: var(--white);
+            padding: 26px;
+            border-radius: 8px;
+            border-left: 5px solid var(--gold);
+        }
+
+        .saleroom-card h3 {
+            font-size: 1.28rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .saleroom-card p {
+            font-size: 0.9rem;
+            color: var(--gray-bg);
+            margin-bottom: 6px;
+        }
+
+        footer {
+            background-color: var(--navy);
+            color: var(--gray-bg);
+            padding: 36px 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 3px solid var(--gold);
+        }
+
+        @media (max-width: 850px) {
+            .nav-links { display: none; }
+            .container { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🏛️ DATA ALCOTT <span>AUCTIONS</span></a>
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html">Home</a></li>
+                <li class="nav-item">
+                    <a href="auctions.html">Auctions ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="auctions.html">All Live Auctions</a>
+                        <a href="auctions.html?cat=Art & Paintings">Art & Paintings</a>
+                        <a href="auctions.html?cat=Antiques & Collectibles">Antiques & Collectibles</a>
+                        <a href="auctions.html?cat=Jewelry & Watches">Jewelry & Watches</a>
+                        <a href="auctions.html?cat=Luxury & Automobiles">Luxury & Automobiles</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="dashboard.html">Dashboards ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard.html?tab=bidder">Bidder Dashboard</a>
+                        <a href="dashboard.html?tab=seller">Seller Dashboard</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" style="color: var(--gold);">About & Info ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="about.html">About Us</a>
+                        <a href="blog.html">Blog & Market Insights</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <a href="register-bid.html" class="btn-outline">Register to Bid</a>
+                <a href="auth.html" id="nav-auth-btn" class="btn-gold">Login / Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <div class="page-banner">
+        <h1>Client Concierge & Specialist Valuations</h1>
+        <p>Connect with our department heads for private auction appraisals, condition reports, and consignment inquiries.</p>
+    </div>
+
+    <!-- MAIN CONTACT CONTENT -->
+    <div class="container">
+        <div class="contact-card">
+            <h2>Send an Inquiry or Valuation Request</h2>
+            <p class="sub">Our senior specialists respond within one business day with confidential market estimates.</p>
+
+            <form id="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="c-name">Your Full Name</label>
+                        <input type="text" id="c-name" required placeholder="e.g. Ananya Rao">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-email">Email Address</label>
+                        <input type="email" id="c-email" required placeholder="client@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="c-dept">Specialist Department</label>
+                        <select id="c-dept" required>
+                            <option value="General Client Concierge">General Client Concierge</option>
+                            <option value="Art & Paintings">Art & Paintings</option>
+                            <option value="Antiques & Collectibles">Antiques & Collectibles</option>
+                            <option value="Jewelry & Watches">Jewelry & Watches</option>
+                            <option value="Luxury & Automobiles">Luxury & Automobiles</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-topic">Inquiry Type</label>
+                        <select id="c-topic" required>
+                            <option value="Complimentary Auction Valuation">Complimentary Auction Valuation</option>
+                            <option value="Lot Condition Report Request">Lot Condition Report Request</option>
+                            <option value="Private Treaty / Telephone Bidding">Private Treaty / Telephone Bidding</option>
+                            <option value="Logistics & Insured Shipping">Logistics & Insured Shipping</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="c-message">Message or Item Provenance Details</label>
+                    <textarea id="c-message" rows="5" required placeholder="Include artist/maker name, dimensions, year, provenance history, or lot reference number..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-gold" style="width: 100%; font-size: 0.96rem;">
+                    Submit Inquiry to Specialist Desk
+                </button>
+
+                <div id="contact-success" class="success-msg"></div>
+            </form>
+        </div>
+
+        <!-- SALEROOM LOCATIONS -->
+        <aside class="saleroom-stack">
+            <div class="saleroom-card">
+                <h3>Hyderabad Flagship Gallery</h3>
+                <p>Plot 42, Jubilee Hills Road No. 36</p>
+                <p>Hyderabad, Telangana 500033, India</p>
+                <p style="margin-top: 10px; color: var(--gold); font-weight: 600;">+91 (40) 2355-8900</p>
+                <p>hyderabad@dataalcottauctions.com</p>
+            </div>
+
+            <div class="saleroom-card">
+                <h3>Mumbai Viewing Saleroom</h3>
+                <p>Apollo Bunder, Colaba Heritage District</p>
+                <p>Mumbai, Maharashtra 400001, India</p>
+                <p style="margin-top: 10px; color: var(--gold); font-weight: 600;">+91 (22) 2204-7410</p>
+                <p>mumbai@dataalcottauctions.com</p>
+            </div>
+
+            <div class="saleroom-card">
+                <h3>Geneva Horology Vault</h3>
+                <p>Rue du Rhône 65, 1204 Genève, Switzerland</p>
+                <p style="margin-top: 10px; color: var(--gold); font-weight: 600;">+41 22 819 0400</p>
+                <p>geneva@dataalcottauctions.com</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Data Alcott Systems • Web Development Internship Task (WD-AUC-003). All Rights Reserved.
+    </footer>
+
+    <!-- EMBEDDED JAVASCRIPT -->
+    <script>
+        const activeUser = JSON.parse(localStorage.getItem('alcott_user'));
+        if (activeUser) {
+            const authBtn = document.getElementById("nav-auth-btn");
+            authBtn.textContent = "Hi, " + activeUser.name.split(" ")[0];
+            authBtn.href = "dashboard.html";
+            document.getElementById("c-name").value = activeUser.name || "";
+            document.getElementById("c-email").value = activeUser.email || "";
+        }
+
+        document.getElementById("contact-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("c-name").value.trim();
+            const dept = document.getElementById("c-dept").value;
+            const topic = document.getElementById("c-topic").value;
+            const refCode = "INQ-" + Math.floor(10000 + Math.random() * 90000);
+
+            const banner = document.getElementById("contact-success");
+            banner.style.display = "block";
+            banner.textContent = `✓ Thank you, ${name}. Your ${topic} has been routed to our ${dept} desk (Reference: ${refCode}).`;
+
+            this.reset();
+            if (activeUser) {
+                document.getElementById("c-name").value = activeUser.name || "";
+                document.getElementById("c-email").value = activeUser.email || "";
+            }
+        });
+    </script>
+</body>
+</html>

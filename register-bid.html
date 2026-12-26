@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register to Bid | Data Alcott Auctions</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1A1A2E;
+            --navy-light: #252542;
+            --white: #FFFFFF;
+            --gold: #D4A574;
+            --gold-hover: #c08e5c;
+            --gray-bg: #E8E8F0;
+            --text-dark: #1A1A2E;
+            --text-muted: #5A5A72;
+            --border-color: #DCDCE6;
+            --success: #1B7A43;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--gray-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* TOP NAVIGATION */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 26px 0;
+            cursor: pointer;
+        }
+
+        .nav-item:hover > a { color: var(--gold); }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--navy-light);
+            min-width: 220px;
+            border-top: 2px solid var(--gold);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            border-radius: 0 0 6px 6px;
+            overflow: hidden;
+        }
+
+        .nav-item:hover .dropdown-menu { display: flex; }
+
+        .dropdown-menu a {
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            color: var(--white);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .dropdown-menu a:hover { background-color: var(--navy); color: var(--gold); }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover { background-color: var(--gold-hover); }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 9px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        .btn-outline:hover { background-color: var(--gold); color: var(--navy); }
+
+        /* BANNER & FORM LAYOUT */
+        .page-banner {
+            background: var(--navy);
+            color: var(--white);
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+        .page-banner h1 { font-size: 2.4rem; margin-bottom: 10px; }
+        .page-banner p { color: var(--gray-bg); max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 40px 24px 72px;
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .kyc-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--gold);
+            box-shadow: 0 6px 20px rgba(26, 26, 46, 0.05);
+        }
+
+        .kyc-card h2 {
+            font-size: 1.55rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .kyc-card p.sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.94rem;
+        }
+
+        .paddle-box {
+            background: var(--navy);
+            color: var(--white);
+            padding: 28px;
+            border-radius: 8px;
+            border-left: 5px solid var(--gold);
+        }
+
+        .paddle-box h3 {
+            font-size: 1.35rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .paddle-box ul {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .paddle-box ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: var(--gray-bg);
+        }
+
+        .paddle-badge {
+            margin-top: 20px;
+            background: rgba(212, 165, 116, 0.16);
+            border: 1px dashed var(--gold);
+            padding: 16px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .paddle-badge span {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            font-weight: 700;
+        }
+
+        .paddle-badge strong {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .success-banner {
+            display: none;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 6px;
+            background: #e6f4ec;
+            color: var(--success);
+            border: 1px solid #b7dfc7;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background-color: var(--navy);
+            color: var(--gray-bg);
+            padding: 36px 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 3px solid var(--gold);
+        }
+
+        @media (max-width: 850px) {
+            .nav-links { display: none; }
+            .container { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🏛️ DATA ALCOTT <span>AUCTIONS</span></a>
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html">Home</a></li>
+                <li class="nav-item">
+                    <a href="auctions.html">Auctions ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="auctions.html">All Live Auctions</a>
+                        <a href="auctions.html?cat=Art & Paintings">Art & Paintings</a>
+                        <a href="auctions.html?cat=Antiques & Collectibles">Antiques & Collectibles</a>
+                        <a href="auctions.html?cat=Jewelry & Watches">Jewelry & Watches</a>
+                        <a href="auctions.html?cat=Luxury & Automobiles">Luxury & Automobiles</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="dashboard.html">Dashboards ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard.html?tab=bidder">Bidder Dashboard</a>
+                        <a href="dashboard.html?tab=seller">Seller Dashboard</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html">About & Info ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="about.html">About Us</a>
+                        <a href="blog.html">Blog & Market Insights</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <a href="register-bid.html" class="btn-outline" style="background: var(--gold); color: var(--navy);">Register to Bid</a>
+                <a href="auth.html" id="nav-auth-btn" class="btn-gold">Login / Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <div class="page-banner">
+        <h1>Bidder Verification & Paddle Issuance</h1>
+        <p>Complete one-time collector verification to unlock instant live bidding across all Data Alcott departments.</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="kyc-card">
+            <h2>Collector Accreditation Form</h2>
+            <p class="sub">Your details are encrypted and reviewed immediately for digital paddle issuance.</p>
+
+            <form id="kyc-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kyc-name">Full Legal Name</label>
+                        <input type="text" id="kyc-name" required placeholder="e.g. Ramesh">
+                    </div>
+                    <div class="form-group">
+                        <label for="kyc-email">Registered Email</label>
+                        <input type="email" id="kyc-email" required placeholder="collector@domain.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kyc-phone">Mobile / WhatsApp Number</label>
+                        <input type="tel" id="kyc-phone" required placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label for="kyc-country">Country of Residence</label>
+                        <select id="kyc-country" required>
+                            <option value="India">India</option>
+                            <option value="United States">United States</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="Switzerland">Switzerland</option>
+                            <option value="United Arab Emirates">United Arab Emirates</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kyc-id-type">Government ID Type</label>
+                        <select id="kyc-id-type" required>
+                            <option value="Passport">International Passport</option>
+                            <option value="PAN / National ID">PAN / National Identity Card</option>
+                            <option value="Driver License">Driver's License</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="kyc-limit">Requested Bidding Tier</label>
+                        <select id="kyc-limit" required>
+                            <option value="Standard ($50,000 Limit)">Standard ($50,000 Limit)</option>
+                            <option value="Premier ($250,000 Limit)">Premier ($250,000 Limit)</option>
+                            <option value="Unlimited Concierge">Unlimited Private Client</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label style="display:flex; align-items:flex-start; gap:10px; font-size:0.86rem; color:var(--text-muted); margin-bottom:20px; cursor:pointer;">
+                    <input type="checkbox" required style="margin-top:4px;">
+                    I agree to Data Alcott Auctions' Conditions of Sale and confirm that all bids placed under my paddle are legally binding.
+                </label>
+
+                <button type="submit" class="btn-gold" style="width: 100%; font-size: 0.96rem;">
+                    Verify & Issue Digital Paddle
+                </button>
+
+                <div id="kyc-success" class="success-banner"></div>
+            </form>
+        </div>
+
+        <!-- SIDEBAR PADDLE PREVIEW -->
+        <aside class="paddle-box">
+            <h3>Verified Bidder Privileges</h3>
+            <p style="font-size: 0.9rem; color: var(--gray-bg);">Approved collectors receive immediate access to live salerooms and private treaty sales.</p>
+            <ul>
+                <li>✓ Instant real-time bidding on all lots</li>
+                <li>✓ Automated outbid SMS & dashboard alerts</li>
+                <li>✓ Dedicated specialist condition reports</li>
+                <li>✓ Insured white-glove global shipping</li>
+            </ul>
+
+            <div class="paddle-badge">
+                <span>Your Assigned Paddle ID</span>
+                <strong id="paddle-display">PENDING</strong>
+            </div>
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Data Alcott Systems • Web Development Internship Task (WD-AUC-003). All Rights Reserved.
+    </footer>
+    <!-- EMBEDDED JAVASCRIPT -->
+    <script>
+        const activeUser = JSON.parse(localStorage.getItem('alcott_user'));
+        if (activeUser) {
+            const authBtn = document.getElementById("nav-auth-btn");
+            authBtn.textContent = "Hi, " + activeUser.name.split(" ")[0];
+            authBtn.href = "dashboard.html";
+            document.getElementById("kyc-name").value = activeUser.name || "";
+            document.getElementById("kyc-email").value = activeUser.email || "";
+        }
+
+        // Check if user already has an issued paddle
+        const existingPaddle = JSON.parse(localStorage.getItem('alcott_bidder_kyc'));
+        if (existingPaddle && existingPaddle.paddleId) {
+            document.getElementById("paddle-display").textContent = existingPaddle.paddleId;
+        }
+
+        document.getElementById("kyc-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById("kyc-name").value.trim();
+            const email = document.getElementById("kyc-email").value.trim();
+            const phone = document.getElementById("kyc-phone").value.trim();
+            const country = document.getElementById("kyc-country").value;
+            const idType = document.getElementById("kyc-id-type").value;
+            const tier = document.getElementById("kyc-limit").value;
+
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const paddleId = "DA-" + randomDigits;
+
+            const kycRecord = {
+                paddleId,
+                fullName,
+                email,
+                phone,
+                country,
+                idType,
+                tier,
+                verifiedAt: new Date().toLocaleDateString()
+            };
+
+            localStorage.setItem('alcott_bidder_kyc', JSON.stringify(kycRecord));
+
+            if (!activeUser) {
+                localStorage.setItem('alcott_user', JSON.stringify({
+                    name: fullName,
+                    email: email,
+                    role: "bidder"
+                }));
+            }
+
+            document.getElementById("paddle-display").textContent = paddleId;
+            const banner = document.getElementById("kyc-success");
+            banner.style.display = "block";
+            banner.textContent = `✓ Verification approved! Digital Paddle ${paddleId} (${tier}) is now active. Redirecting to live catalog...`;
+
+            setTimeout(() => {
+                window.location.href = "auctions.html";
+            }, 1800);
+        });
+    </script>
+</body>
+</html>

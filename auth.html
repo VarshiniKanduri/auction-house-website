@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Login & Registration | Data Alcott Auctions</title>
+<link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1A1A2E;
+            --navy-light: #252542;
+            --white: #FFFFFF;
+            --gold: #D4A574;
+            --gold-hover: #c08e5c;
+            --gray-bg: #E8E8F0;
+            --text-dark: #1A1A2E;
+            --text-muted: #5A5A72;
+            --border-color: #DCDCE6;
+            --success: #1B7A43;
+            --danger: #B82E2E;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--gray-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* TOP NAVIGATION */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--gold); }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 9px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        .btn-outline:hover { background-color: var(--gold); color: var(--navy); }
+
+        /* AUTH CARD CONTAINER */
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 20px;
+        }
+
+        .auth-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 460px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--gold);
+            box-shadow: 0 12px 32px rgba(26, 26, 46, 0.08);
+            overflow: hidden;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #F4F4F9;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .auth-tab {
+            padding: 16px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            background: var(--white);
+            color: var(--navy);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .auth-body {
+            padding: 32px;
+        }
+
+        .auth-body h2 {
+            font-size: 1.7rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .auth-body p.sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .btn-gold {
+            width: 100%;
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 13px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            border: none;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-gold:hover { background-color: var(--gold-hover); }
+
+        .msg-box {
+            margin-top: 16px;
+            padding: 11px 14px;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .msg-box.success {
+            display: block;
+            background: #e6f4ec;
+            color: var(--success);
+            border: 1px solid #b7dfc7;
+        }
+
+        .msg-box.error {
+            display: block;
+            background: #fbeaea;
+            color: var(--danger);
+            border: 1px solid #f0bcbc;
+        }
+
+        footer {
+            background-color: var(--navy);
+            color: var(--gray-bg);
+            padding: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 3px solid var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🏛️ DATA ALCOTT <span>AUCTIONS</span></a>
+            <a href="index.html" class="btn-outline">← Back to Auction House</a>
+        </div>
+    </header>
+
+    <!-- AUTHENTICATION CARD -->
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tab-login" onclick="showAuthTab('login')">Sign In</button>
+                <button type="button" class="auth-tab" id="tab-register" onclick="showAuthTab('register')">Create Account</button>
+            </div>
+
+            <!-- LOGIN PANEL -->
+            <div class="auth-body" id="panel-login">
+                <h2>Welcome Back</h2>
+                <p class="sub">Sign in to access your Bidder & Consignor Dashboards.</p>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required placeholder="collector@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-pass">Password</label>
+                        <input type="password" id="login-pass" required placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" class="btn-gold">Sign In to Portal</button>
+                </form>
+
+                <div id="login-msg" class="msg-box"></div>
+            </div>
+
+            <!-- REGISTER PANEL -->
+            <div class="auth-body" id="panel-register" style="display: none;">
+                <h2>Join Data Alcott</h2>
+                <p class="sub">Register as a verified collector or consignor.</p>
+
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-name">Full Legal Name</label>
+                        <input type="text" id="reg-name" required placeholder="e.g. Aarav Sharma">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" required placeholder="aarav@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-role">Primary Account Role</label>
+                        <select id="reg-role">
+                            <option value="bidder">Collector / Bidder</option>
+                            <option value="seller">Seller / Consignor</option>
+                            <option value="both">Both Bidder & Seller</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-pass">Create Password</label>
+                        <input type="password" id="reg-pass" minlength="6" required placeholder="Minimum 6 characters">
+                    </div>
+
+                    <button type="submit" class="btn-gold">Create Client Account</button>
+                </form>
+
+                <div id="register-msg" class="msg-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Data Alcott Systems • Web Development Internship Task (WD-AUC-003). All Rights Reserved.
+    </footer>
+    <!-- EMBEDDED JAVASCRIPT -->
+    <script>
+        function showAuthTab(mode) {
+            const loginTab = document.getElementById("tab-login");
+            const regTab = document.getElementById("tab-register");
+            const loginPanel = document.getElementById("panel-login");
+            const regPanel = document.getElementById("panel-register");
+
+            if (mode === "login") {
+                loginTab.classList.add("active");
+                regTab.classList.remove("active");
+                loginPanel.style.display = "block";
+                regPanel.style.display = "none";
+            } else {
+                regTab.classList.add("active");
+                loginTab.classList.remove("active");
+                regPanel.style.display = "block";
+                loginPanel.style.display = "none";
+            }
+        }
+
+        // Handle Registration
+        document.getElementById("register-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("reg-name").value.trim();
+            const email = document.getElementById("reg-email").value.trim().toLowerCase();
+            const role = document.getElementById("reg-role").value;
+            const pass = document.getElementById("reg-pass").value;
+            const msg = document.getElementById("register-msg");
+
+            let users = JSON.parse(localStorage.getItem("alcott_users_db")) || [];
+            if (users.some(u => u.email === email)) {
+                msg.className = "msg-box error";
+                msg.textContent = "An account with this email already exists. Please sign in.";
+                return;
+            }
+
+            const newUser = { name, email, role, pass };
+            users.push(newUser);
+            localStorage.setItem("alcott_users_db", JSON.stringify(users));
+            localStorage.setItem("alcott_user", JSON.stringify(newUser));
+
+            msg.className = "msg-box success";
+            msg.textContent = "✓ Account created! Redirecting to your dashboard...";
+
+            setTimeout(() => {
+                window.location.href = role === "seller" ? "dashboard.html?tab=seller" : "dashboard.html?tab=bidder";
+            }, 1000);
+        });
+
+        // Handle Login
+        document.getElementById("login-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const email = document.getElementById("login-email").value.trim().toLowerCase();
+            const pass = document.getElementById("login-pass").value;
+            const msg = document.getElementById("login-msg");
+
+            const users = JSON.parse(localStorage.getItem("alcott_users_db")) || [];
+            const matched = users.find(u => u.email === email && u.pass === pass);
+
+            if (matched) {
+                localStorage.setItem("alcott_user", JSON.stringify(matched));
+                msg.className = "msg-box success";
+                msg.textContent = `✓ Welcome back, ${matched.name}! Opening portal...`;
+                setTimeout(() => {
+                    window.location.href = matched.role === "seller" ? "dashboard.html?tab=seller" : "dashboard.html?tab=bidder";
+                }, 900);
+            } else {
+                // Demo fallback login if user tests directly without registering first
+                const demoUser = {
+                    name: email.split("@")[0].replace(/[^a-zA-Z]/g, " ").toUpperCase() || "Verified Collector",
+                    email: email,
+                    role: "both"
+                };
+                localStorage.setItem("alcott_user", JSON.stringify(demoUser));
+                msg.className = "msg-box success";
+                msg.textContent = "✓ Signed in with Demo Collector session! Redirecting...";
+                setTimeout(() => {
+                    window.location.href = "dashboard.html";
+                }, 900);
+            }
+        });
+    </script>
+</body>
+</html>

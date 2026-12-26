@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lot Details & Live Bidding | Data Alcott Auctions</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1A1A2E;
+            --navy-light: #252542;
+            --white: #FFFFFF;
+            --gold: #D4A574;
+            --gold-hover: #c08e5c;
+            --gray-bg: #E8E8F0;
+            --text-dark: #1A1A2E;
+            --text-muted: #5A5A72;
+            --border-color: #DCDCE6;
+            --success: #1B7A43;
+            --danger: #B82E2E;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--gray-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* TOP NAVIGATION */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 26px 0;
+            cursor: pointer;
+        }
+
+        .nav-item:hover > a { color: var(--gold); }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--navy-light);
+            min-width: 220px;
+            border-top: 2px solid var(--gold);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            border-radius: 0 0 6px 6px;
+            overflow: hidden;
+        }
+
+        .nav-item:hover .dropdown-menu { display: flex; }
+
+        .dropdown-menu a {
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            color: var(--white);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .dropdown-menu a:hover { background-color: var(--navy); color: var(--gold); }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover { background-color: var(--gold-hover); }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 9px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        .btn-outline:hover { background-color: var(--gold); color: var(--navy); }
+        /* BREADCRUMB & MAIN DETAIL LAYOUT */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 24px 72px;
+        }
+
+        .breadcrumb {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--navy);
+            text-decoration: underline;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        /* LEFT COLUMN: IMAGE & PROVENANCE */
+        .image-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 16px rgba(26, 26, 46, 0.05);
+        }
+
+        .image-wrap {
+            position: relative;
+            height: 440px;
+            background: var(--navy);
+        }
+
+        .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--navy);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .item-details-box {
+            padding: 28px;
+        }
+
+        .item-details-box h3 {
+            font-size: 1.35rem;
+            color: var(--navy);
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray-bg);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-bg);
+        }
+
+        .spec-item span {
+            display: block;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .spec-item strong {
+            font-size: 0.96rem;
+            color: var(--navy);
+        }
+
+        /* RIGHT COLUMN: BIDDING CONSOLE & HISTORY */
+        .bid-console {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--gold);
+            box-shadow: 0 6px 20px rgba(26, 26, 46, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .lot-id-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .lot-cat {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gold-hover);
+        }
+
+        .watch-toggle {
+            background: var(--gray-bg);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--navy);
+        }
+
+        .lot-title {
+            font-size: 1.85rem;
+            color: var(--navy);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .timer-strip {
+            background: var(--navy);
+            color: var(--white);
+            padding: 14px 18px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .timer-strip span {
+            font-size: 0.85rem;
+            color: var(--gray-bg);
+        }
+
+        .timer-strip strong {
+            font-size: 1.15rem;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .price-summary {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+            background: var(--gray-bg);
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .price-col span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: block;
+            font-weight: 600;
+        }
+
+        .price-col strong {
+            font-size: 1.55rem;
+            color: var(--navy);
+        }
+
+        .quick-increments {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .inc-btn {
+            flex: 1;
+            padding: 8px;
+            background: var(--white);
+            border: 1px solid var(--navy);
+            color: var(--navy);
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .inc-btn:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .bid-form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .bid-form-row input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .bid-msg {
+            margin-top: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+            padding: 10px 12px;
+            border-radius: 4px;
+        }
+
+        .bid-msg.success {
+            display: block;
+            background: #e6f4ec;
+            color: var(--success);
+            border: 1px solid #b7dfc7;
+        }
+
+        .bid-msg.error {
+            display: block;
+            background: #fbeaea;
+            color: var(--danger);
+            border: 1px solid #f0bcbc;
+        }
+
+        /* BID HISTORY CARD */
+        .history-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .history-card h3 {
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .history-list {
+            list-style: none;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-bg);
+            font-size: 0.9rem;
+        }
+
+        .history-item:first-child {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        footer {
+            background-color: var(--navy);
+            color: var(--gray-bg);
+            padding: 48px 24px 24px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .detail-grid { grid-template-columns: 1fr; }
+            .image-wrap { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🏛️ DATA ALCOTT <span>AUCTIONS</span></a>
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html">Home</a></li>
+                <li class="nav-item">
+                    <a href="auctions.html" style="color: var(--gold);">Auctions ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="auctions.html">All Live Auctions</a>
+                        <a href="auctions.html?cat=Art & Paintings">Art & Paintings</a>
+                        <a href="auctions.html?cat=Antiques & Collectibles">Antiques & Collectibles</a>
+                        <a href="auctions.html?cat=Jewelry & Watches">Jewelry & Watches</a>
+                        <a href="auctions.html?cat=Luxury & Automobiles">Luxury & Automobiles</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="dashboard.html">Dashboards ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard.html?tab=bidder">Bidder Dashboard</a>
+                        <a href="dashboard.html?tab=seller">Seller Dashboard</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html">About & Info ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="about.html">About Us</a>
+                        <a href="blog.html">Blog & Market Insights</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <a href="register-bid.html" class="btn-outline">Register to Bid</a>
+                <a href="auth.html" id="nav-auth-btn" class="btn-gold">Login / Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> ›
+            <a href="auctions.html">Auctions</a> ›
+            <span id="crumb-title">Loading Lot...</span>
+        </div>
+
+        <div class="detail-grid">
+            <!-- LEFT COLUMN: LOT IMAGE & SPECIFICATIONS -->
+            <div class="image-card">
+                <div class="image-wrap">
+                    <span class="premium-badge" id="lot-premium" style="display: none;">★ Premium Authenticated Lot</span>
+                    <img id="lot-image" src="" alt="Auction Item">
+                </div>
+                <div class="item-details-box">
+                    <h3>Catalog Description & Provenance</h3>
+                    <p id="lot-desc" style="color: var(--text-dark); font-size: 0.98rem;"></p>
+
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <span>Lot Reference</span>
+                            <strong id="spec-id">—</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Department</span>
+                            <strong id="spec-cat">—</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Sub-Category</span>
+                            <strong id="spec-subcat">—</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Consignor / Vault</span>
+                            <strong id="spec-seller">—</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: LIVE BIDDING CONSOLE & HISTORY -->
+            <div>
+                <div class="bid-console">
+                    <div class="lot-id-row">
+                        <span class="lot-cat" id="lot-cat-label">CATEGORY</span>
+                        <button type="button" class="watch-toggle" id="watch-btn">🤍 Add to Watchlist</button>
+                    </div>
+
+                    <h1 class="lot-title" id="lot-title">Loading Lot...</h1>
+
+                    <div class="timer-strip">
+                        <span>⏳ Time Remaining</span>
+                        <strong id="lot-timer">--h : --m : --s</strong>
+                    </div>
+
+                    <div class="price-summary">
+                        <div class="price-col">
+                            <span>Current Highest Bid</span>
+                            <strong id="lot-current-bid">$0</strong>
+                        </div>
+                        <div class="price-col" style="text-align: right;">
+                            <span>Minimum Next Bid</span>
+                            <strong id="lot-min-bid" style="color: var(--gold-hover);">$0</strong>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">
+                        Quick Bid Increment Calculator
+                    </p>
+                    <div class="quick-increments" id="quick-inc-row"></div>
+
+                    <form id="bid-form">
+                        <div class="bid-form-row">
+                            <input type="number" id="bid-input" required placeholder="Enter bid amount ($)">
+                            <button type="submit" class="btn-gold" id="place-bid-btn" style="padding: 12px 24px; font-size: 0.95rem;">
+                                Place Bid
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="bid-feedback" class="bid-msg"></div>
+
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 14px;">
+                        All bids are legally binding and backed by Data Alcott Provenance Guarantee.
+                    </p>
+                </div>
+
+                <!-- BID HISTORY -->
+                <div class="history-card">
+                    <h3>Live Bid History (<span id="bid-count">0</span>)</h3>
+                    <ul class="history-list" id="bid-history-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-bottom">
+            © 2026 Data Alcott Systems • Web Development Internship Task (WD-AUC-003). All Rights Reserved.
+        </div>
+    </footer>
+    <!-- EMBEDDED JAVASCRIPT (PART 1 OF 2) -->
+    <script>
+      function makeCanvasImg(bg1, bg2, icon, label) {
+    const c = document.createElement("canvas");
+    c.width = 800;
+    c.height = 500;
+    const ctx = c.getContext("2d");
+
+    const grad = ctx.createLinearGradient(0, 0, 800, 500);
+    grad.addColorStop(0, bg1);
+    grad.addColorStop(1, bg2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 800, 500);
+
+    ctx.strokeStyle = "#D4A574";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(24, 24, 752, 452);
+
+    ctx.font = "96px serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(icon, 400, 215);
+
+    ctx.fillStyle = "#D4A574";
+    ctx.font = "bold 24px Georgia, serif";
+    ctx.fillText(label.toUpperCase(), 400, 335);
+
+    return c.toDataURL("image/png");
+}
+
+const FALLBACK_AUCTIONS = [
+    {
+        id: "AUC-101",
+        title: "1967 Shelby GT500 Fastback",
+        category: "Luxury & Automobiles",
+        subCategory: "Classic Cars",
+        description: "Numbers-matching 428 Police Interceptor V8, restored to concours condition in Raven Black with Wimbledon White stripes.",
+        image: makeCanvasImg("#1A1A2E", "#2E2E4D", "🏎️", "1967 Shelby GT500 Fastback"),
+        startingBid: 145000,
+        currentBid: 162500,
+        isPremium: true,
+        endTime: Date.now() + (1000 * 60 * 60 * 5),
+        seller: "Heritage Motors",
+        bids: [
+            { bidder: "V. Mehta", amount: 162500, time: "10 mins ago" },
+            { bidder: "R. Kapoor", amount: 155000, time: "1 hour ago" },
+            { bidder: "A. Sterling", amount: 145000, time: "3 hours ago" }
+        ]
+    },
+    {
+        id: "AUC-102",
+        title: "Patek Philippe Nautilus 5711/1A",
+        category: "Jewelry & Watches",
+        subCategory: "Luxury Watches",
+        description: "Stainless steel case with iconic blue-black gradient dial. Includes original box, certificate of origin, and service papers.",
+        image: makeCanvasImg("#14213D", "#1A1A2E", "⌚", "Patek Philippe Nautilus"),
+        startingBid: 85000,
+        currentBid: 94000,
+        isPremium: true,
+        endTime: Date.now() + (1000 * 60 * 45),
+        seller: "Geneva Vault",
+        bids: [
+            { bidder: "S. Nair", amount: 94000, time: "4 mins ago" },
+            { bidder: "K. Rao", amount: 90000, time: "25 mins ago" }
+        ]
+    },
+    {
+        id: "AUC-103",
+        title: "Abstract Gold Horizon Oil on Canvas",
+        category: "Art & Paintings",
+        subCategory: "Contemporary Art",
+        description: "Large-scale 60x48 inch original textured oil and 24k gold leaf painting by contemporary artist Elena Vance.",
+        image: makeCanvasImg("#2B1E34", "#1A1A2E", "🖼️", "Abstract Gold Horizon"),
+        startingBid: 12000,
+        currentBid: 14800,
+        isPremium: false,
+        endTime: Date.now() + (1000 * 60 * 60 * 28),
+        seller: "Modernist Gallery",
+        bids: [
+            { bidder: "M. Deshmukh", amount: 14800, time: "2 hours ago" },
+            { bidder: "D. Roy", amount: 13000, time: "5 hours ago" }
+        ]
+    },
+    {
+        id: "AUC-104",
+        title: "18th Century Louis XVI Giltwood Console",
+        category: "Antiques & Collectibles",
+        subCategory: "Vintage Furniture",
+        description: "Authentic French carved giltwood console table with original Carrara marble top, circa 1785.",
+        image: makeCanvasImg("#2C241E", "#1A1A2E", "🏛️", "Louis XVI Giltwood Console"),
+        startingBid: 18000,
+        currentBid: 19500,
+        isPremium: false,
+        endTime: Date.now() + (1000 * 60 * 60 * 14),
+        seller: "Chateau Antiques",
+        bids: [{ bidder: "P. Verma", amount: 19500, time: "40 mins ago" }]
+    },
+    {
+        id: "AUC-105",
+        title: "4.2 Carat Burmese Sapphire & Diamond Ring",
+        category: "Jewelry & Watches",
+        subCategory: "Diamond Jewelry",
+        description: "Unheated royal blue Burmese sapphire set in platinum with tapered baguette diamond shoulders. GIA certified.",
+        image: makeCanvasImg("#162447", "#1A1A2E", "💎", "Burmese Sapphire Ring"),
+        startingBid: 32000,
+        currentBid: 36500,
+        isPremium: true,
+        endTime: Date.now() + (1000 * 60 * 90),
+        seller: "Imperial Jewels",
+        bids: [{ bidder: "N. Joshi", amount: 36500, time: "12 mins ago" }]
+    },
+    {
+        id: "AUC-106",
+        title: "First Edition 1859 'On the Origin of Species'",
+        category: "Antiques & Collectibles",
+        subCategory: "Rare Books",
+        description: "Original green blind-stamped cloth binding, first edition by Charles Darwin, published by John Murray, London.",
+        image: makeCanvasImg("#1B2D2A", "#1A1A2E", "📜", "1859 First Edition"),
+        startingBid: 45000,
+        currentBid: 51000,
+        isPremium: true,
+        endTime: Date.now() + (1000 * 60 * 60 * 48),
+        seller: "Oxford Rare Books",
+        bids: [{ bidder: "Dr. A. Sen", amount: 51000, time: "6 hours ago" }]
+    }
+];
+
+const cached = JSON.parse(localStorage.getItem('alcott_auctions'));
+if (!cached || !cached[0].image.startsWith("data:image/png")) {
+    localStorage.setItem('alcott_auctions', JSON.stringify(FALLBACK_AUCTIONS));
+}
+        const activeUser = JSON.parse(localStorage.getItem('alcott_user'));
+        if (activeUser) {
+            const authBtn = document.getElementById("nav-auth-btn");
+            authBtn.textContent = "Hi, " + activeUser.name.split(" ")[0];
+            authBtn.href = "dashboard.html";
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const lotId = params.get("id") || "AUC-101";
+
+        function formatCurrency(num) {
+            return "$" + Number(num).toLocaleString('en-US');
+        }
+
+        function getMinIncrement(current) {
+            if (current >= 100000) return 2500;
+            if (current >= 25000) return 1000;
+            return 500;
+        }
+        function getTimeRemaining(endTime) {
+            const total = endTime - Date.now();
+            if (total <= 0) return { expired: true, text: "Auction Ended" };
+            const seconds = Math.floor((total / 1000) % 60);
+            const minutes = Math.floor((total / 1000 / 60) % 60);
+            const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
+            const days = Math.floor(total / (1000 * 60 * 60 * 24));
+            if (days > 0) return { expired: false, text: `${days}d ${hours}h ${minutes}m ${seconds}s` };
+            return { expired: false, text: `${String(hours).padStart(2,'0')}h : ${String(minutes).padStart(2,'0')}m : ${String(seconds).padStart(2,'0')}s` };
+        }
+
+        function loadLotData() {
+            const auctions = JSON.parse(localStorage.getItem('alcott_auctions')) || [];
+            const watchlist = JSON.parse(localStorage.getItem('alcott_watchlist')) || [];
+            const lot = auctions.find(a => a.id === lotId) || auctions[0];
+
+            if (!lot) return;
+
+            document.title = `${lot.title} | Data Alcott Auctions`;
+            document.getElementById("crumb-title").textContent = lot.title;
+            document.getElementById("lot-image").src = lot.image;
+            document.getElementById("lot-image").alt = lot.title;
+            document.getElementById("lot-desc").textContent = lot.description;
+            document.getElementById("spec-id").textContent = lot.id;
+            document.getElementById("spec-cat").textContent = lot.category;
+            document.getElementById("spec-subcat").textContent = lot.subCategory;
+            document.getElementById("spec-seller").textContent = lot.seller;
+            document.getElementById("lot-cat-label").textContent = `${lot.category} • ${lot.subCategory}`;
+            document.getElementById("lot-title").textContent = lot.title;
+
+            if (lot.isPremium) {
+                document.getElementById("lot-premium").style.display = "inline-block";
+            }
+
+            const watchBtn = document.getElementById("watch-btn");
+            const isWatched = watchlist.includes(lot.id);
+            watchBtn.textContent = isWatched ? "❤️ In Watchlist" : "🤍 Add to Watchlist";
+            watchBtn.onclick = () => {
+                let list = JSON.parse(localStorage.getItem('alcott_watchlist')) || [];
+                if (list.includes(lot.id)) {
+                    list = list.filter(x => x !== lot.id);
+                } else {
+                    list.push(lot.id);
+                }
+                localStorage.setItem('alcott_watchlist', JSON.stringify(list));
+                loadLotData();
+            };
+
+            const step = getMinIncrement(lot.currentBid);
+            const minNext = lot.currentBid + step;
+
+            document.getElementById("lot-current-bid").textContent = formatCurrency(lot.currentBid);
+            document.getElementById("lot-min-bid").textContent = formatCurrency(minNext);
+
+            const bidInput = document.getElementById("bid-input");
+            bidInput.min = minNext;
+            bidInput.value = minNext;
+
+            // Quick Increment Buttons
+            const incRow = document.getElementById("quick-inc-row");
+            incRow.innerHTML = [1, 2, 5].map(mult => {
+                const val = lot.currentBid + (step * mult);
+                return `<button type="button" class="inc-btn" onclick="document.getElementById('bid-input').value=${val}">+${formatCurrency(step * mult)}</button>`;
+            }).join("");
+
+            // Render Bid History
+            document.getElementById("bid-count").textContent = lot.bids.length;
+            const historyList = document.getElementById("bid-history-list");
+            historyList.innerHTML = lot.bids.map((b, index) => `
+                <li class="history-item">
+                    <span>${index === 0 ? '👑 ' : ''}${b.bidder}</span>
+                    <span>${formatCurrency(b.amount)} <small style="color:var(--text-muted); font-weight:400;">(${b.time})</small></span>
+                </li>
+            `).join("");
+
+            // Check timer
+            const timerObj = getTimeRemaining(lot.endTime);
+            document.getElementById("lot-timer").textContent = timerObj.text;
+            if (timerObj.expired) {
+                document.getElementById("place-bid-btn").disabled = true;
+                document.getElementById("place-bid-btn").textContent = "Closed";
+            }
+        }
+
+        // Handle Place Bid Submission
+        document.getElementById("bid-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const feedback = document.getElementById("bid-feedback");
+            const auctions = JSON.parse(localStorage.getItem('alcott_auctions')) || [];
+            const idx = auctions.findIndex(a => a.id === lotId);
+            if (idx === -1) return;
+
+            const lot = auctions[idx];
+            const step = getMinIncrement(lot.currentBid);
+            const minRequired = lot.currentBid + step;
+            const bidVal = Number(document.getElementById("bid-input").value);
+
+            if (Date.now() >= lot.endTime) {
+                feedback.className = "bid-msg error";
+                feedback.textContent = "Sorry, bidding on this lot has already closed.";
+                return;
+            }
+
+            if (isNaN(bidVal) || bidVal < minRequired) {
+                feedback.className = "bid-msg error";
+                feedback.textContent = `Bid must be at least ${formatCurrency(minRequired)}.`;
+                return;
+            }
+
+            const bidderName = activeUser ? activeUser.name : "Guest Collector (You)";
+            lot.currentBid = bidVal;
+            lot.bids.unshift({
+                bidder: bidderName,
+                amount: bidVal,
+                time: "Just now"
+            });
+
+            auctions[idx] = lot;
+            localStorage.setItem('alcott_auctions', JSON.stringify(auctions));
+
+            feedback.className = "bid-msg success";
+            feedback.textContent = `✓ Success! Your bid of ${formatCurrency(bidVal)} is now the highest bid.`;
+            loadLotData();
+        });
+
+        // Live Countdown Tick
+        setInterval(() => {
+            const auctions = JSON.parse(localStorage.getItem('alcott_auctions')) || [];
+            const lot = auctions.find(a => a.id === lotId) || auctions[0];
+            if (lot) {
+                document.getElementById("lot-timer").textContent = getTimeRemaining(lot.endTime).text;
+            }
+        }, 1000);
+
+        loadLotData();
+    </script>
+</body>
+</html>
