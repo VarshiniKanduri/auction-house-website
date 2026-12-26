@@ -31,7 +31,6 @@ No build tools, package managers, or external databases are required.
 1. Clone or Download the Repository:bash
 git clone https://github.com/VarshiniKanduri/auction-house-website.git
 cd auction-house-website
-Use code with caution.
 2. Run Locally:
 • Open index.html directly in any modern web browser (Chrome, Edge, Firefox, or Safari), or launch with the VS Code Live Server extension.
 3. Reset Demo Data (Optional):
